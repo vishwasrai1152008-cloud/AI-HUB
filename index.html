@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI HUB — Your AI workspace</title>
+<style>
+:root{--bg:#0a1020;--panel:#121c31;--panel2:#182640;--line:#2a3a59;--txt:#eff4ff;--muted:#9eacc6;--a:#8ba1ff;--b:#5de0d1;--green:#6fe0aa;--red:#ff8d9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#2d4279 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,sans-serif}.shell{max-width:1160px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:54px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#091124;font-weight:900}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 11px}.hero{text-align:center;margin:0 auto 30px;max-width:800px}.eyebrow{color:var(--b);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(37px,6vw,64px);letter-spacing:-2px;line-height:1.06;margin:13px 0}.gradient{background:linear-gradient(90deg,#a4b4ff,#67e7d8);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px}.panel{max-width:900px;margin:auto;background:linear-gradient(145deg,#17243d,#10192b);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 22px 80px #0005}.tabs{display:flex;gap:8px;margin-bottom:15px}.tab{border:1px solid var(--line);background:#101a2d;color:var(--muted);padding:9px 15px;border-radius:10px;cursor:pointer}.tab.active{background:#26365a;color:white;border-color:#617bc5}.prompt{width:100%;min-height:135px;resize:vertical;background:#0a1427;color:var(--txt);border:1px solid #314363;border-radius:14px;padding:15px;font:inherit;outline:none}.prompt:focus{border-color:var(--a)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.btn{border:0;background:linear-gradient(100deg,#91a5ff,#5de0d1);color:#081222;font-weight:850;padding:12px 18px;border-radius:11px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.model-picker{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:15px}.model-picker.show{display:grid}.model{background:#0d172a;border:1px solid var(--line);padding:10px;border-radius:11px;color:#dce6ff;font-size:13px}.model input{accent-color:#8ba1ff;margin-right:7px}.results{max-width:900px;margin:20px auto;display:none}.results.show{display:block}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.winner{border:1px solid #39785f;background:linear-gradient(145deg,#142d2a,#112131);border-radius:16px;padding:17px;margin-bottom:13px}.winner .kicker{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}.winner h2{margin:5px 0 10px;font-size:19px}.answer{white-space:pre-wrap;overflow-wrap:anywhere;color:#e3eaff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.answer-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.answer-card h3{font-size:14px;margin:0 0 8px}.answer-card .answer{font-size:13px;max-height:300px;overflow:auto}.score{display:inline-block;color:var(--b);font-size:11px;margin-left:6px}.error{color:var(--red);background:#321b29;border:1px solid #74384a;padding:12px;border-radius:11px;margin-top:12px;display:none}.section{max-width:900px;margin:38px auto 12px}.section h2{font-size:19px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.feature b{display:block;margin:8px 0 3px}.feature p{font-size:13px;color:var(--muted);margin:0}.disclaimer{max-width:900px;margin:25px auto 0;color:#d8cda5;background:#282518;border:1px solid #65572e;border-radius:12px;padding:13px;font-size:12px}.foot{text-align:center;color:#72819e;font-size:12px;margin:35px 0 15px}
+@media(max-width:650px){.shell{padding:15px}.top{margin-bottom:39px}.hero h1{letter-spacing:-1px}.features{grid-template-columns:1fr}.toolbar>*{width:100%}.btn{width:100%}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">AI</div> AI HUB <span style="font-size:11px;color:#9eacc6">2.0</span></div><div class="status" id="status">Checking API connection…</div></header>
+<section class="hero"><div class="eyebrow">ONE WORKSPACE · MULTIPLE MODELS</div><h1>Find the AI that fits <span class="gradient">your task.</span></h1><p>Route automatically or choose your models. Compare answers and let an AI judge select the strongest result.</p></section>
+<section class="panel">
+<div class="tabs"><button class="tab active" id="autoTab">✨ Automatic</button><button class="tab" id="manualTab">☷ Choose models</button></div>
+<textarea class="prompt" id="prompt" placeholder="Describe your task… e.g. Explain Thevenin’s theorem with a solved circuit example, write a Python program, or research a topic with sources."></textarea>
+<div class="model-picker" id="modelPicker">
+<label class="model"><input type="checkbox" value="openai/gpt-4o-mini" checked>OpenAI · GPT-4o mini</label>
+<label class="model"><input type="checkbox" value="anthropic/claude-3.5-sonnet" checked>Anthropic · Claude Sonnet</label>
+<label class="model"><input type="checkbox" value="google/gemini-2.0-flash-001" checked>Google · Gemini Flash</label>
+<label class="model"><input type="checkbox" value="deepseek/deepseek-chat">DeepSeek · Chat</label>
+<label class="model"><input type="checkbox" value="perplexity/sonar">Perplexity · Sonar</label>
+</div>
+<div class="toolbar"><span class="muted" id="modeNote">AI HUB will classify your task and route it to suitable models.</span><button class="btn" id="run">Find best answer →</button></div>
+<div class="error" id="error"></div>
+</section>
+<section class="results" id="results">
+<div class="result-head"><h2 style="margin:0">Your AI results</h2><span class="muted" id="meta"></span></div>
+<div class="winner" id="winner"></div>
+<h3 style="font-size:15px;margin:18px 0 10px">Compare model responses</h3><div class="cards" id="cards"></div>
+</section>
+<section class="section"><h2>Built for different kinds of work</h2><div class="features">
+<div class="feature"><span>🧠</span><b>Automatic routing</b><p>Classifies your prompt and picks models suited to the task.</p></div>
+<div class="feature"><span>⚖️</span><b>Side-by-side comparison</b><p>Run multiple models in parallel and inspect their answers.</p></div>
+<div class="feature"><span>🏆</span><b>Best-answer judge</b><p>A separate judge model scores quality, relevance and completeness.</p></div>
+</div></section>
+<div class="disclaimer"><b>Prototype note:</b> Live responses require an OpenRouter API key and a running backend. Model availability, pricing and access depend on your provider account. The judge is an AI assessment, not a guarantee of factual correctness. Verify important answers independently.</div>
+<footer class="foot">AI HUB 2.0 · Keep your API keys on the server, never in browser code.</footer>
+</main>
+<script>
+let mode="auto";
+const $=id=>document.getElementById(id);
+function setMode(next){mode=next;$("autoTab").classList.toggle("active",mode==="auto");$("manualTab").classList.toggle("active",mode==="manual");$("modelPicker").classList.toggle("show",mode==="manual");$("modeNote").textContent=mode==="auto"?"AI HUB will classify your task and route it to suitable models.":"Choose up to four models to compare on the same prompt."}
+$("autoTab").onclick=()=>setMode("auto");$("manualTab").onclick=()=>setMode("manual");
+async function init(){try{const r=await fetch("/api/config");const d=await r.json();$("status").textContent=d.configured?"● API connected":"● API key needed";$("status").style.color=d.configured?"#6fe0aa":"#ffcf79"}catch{$("status").textContent="● Start backend to connect"}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("run").onclick=async()=>{const prompt=$("prompt").value.trim();$("error").style.display="none";if(!prompt){$("prompt").focus();return}
+const models=[...document.querySelectorAll("#modelPicker input:checked")].map(x=>x.value);if(mode==="manual"&&!models.length){showError("Select at least one model.");return}if(models.length>4){showError("Choose up to four models.");return}
+$("run").disabled=true;$("run").textContent="Working…";$("results").classList.remove("show");
+try{const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,mode,models})});const d=await r.json();if(!r.ok)throw new Error(d.error+(d.details?" — "+d.details.map(x=>x.error).filter(Boolean).join("; "):""));
+const win=d.winner;$("meta").textContent=`${d.task} · ${d.answers.filter(a=>a.text).length} successful model(s)`;
+$("winner").innerHTML=`<div class="kicker">🏆 AI HUB'S BEST-ANSWER PICK</div><h2>${escapeHtml(win.label)}</h2><div class="answer">${escapeHtml(win.text)}</div><p class="muted">${escapeHtml(d.evaluation?.reason||"Best available successful response.")}</p>`;
+$("cards").innerHTML=d.answers.map(a=>`<article class="answer-card"><h3>${escapeHtml(a.label)} ${a.model===win.model?'<span class="score">SELECTED</span>':''}</h3><div class="answer">${escapeHtml(a.text||a.error||"No response")}</div></article>`).join("");
+$("results").classList.add("show");$("results").scrollIntoView({behavior:"smooth",block:"start"});
+}catch(e){showError(e.message)}finally{$("run").disabled=false;$("run").textContent="Find best answer →"}};
+function showError(msg){$("error").textContent=msg;$("error").style.display="block"}
+init();
+</script></body></html>
